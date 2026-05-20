@@ -26,7 +26,7 @@ class ApiConfig {
   static const String _devStorageUrl =
       'https://wardc.srvtechnology.com/storage/app/public/';
   static const String _prodStorageUrl =
-      'https://www.wardc.online/apis/storage/app/public/';
+      'https://wardc-assets-prod.s3.ap-south-1.amazonaws.com/';
 
   /// Get base URL based on current environment
   static String get baseUrl {
@@ -49,7 +49,7 @@ class ApiConfig {
   }
 
   /// Build full image URL from relative path
-  /// Example: /property/assessment/image/abc.jpg -> http://13.232.84.109/apis/storage/app/public/property/assessment/image/abc.jpg
+  /// Example: /property/assessment/image/abc.jpg -> https://wardc-assets-prod.s3.ap-south-1.amazonaws.com/property/assessment/image/abc.jpg
   static String getImageUrl(String? relativePath) {
     if (relativePath == null || relativePath.isEmpty) {
       return '';

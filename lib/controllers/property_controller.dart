@@ -13,6 +13,7 @@ import '../services/auth_service.dart';
 import '../routes/app_pages.dart';
 import 'package:geolocator/geolocator.dart';
 import 'property_list_controller.dart';
+import '../utils/helpers.dart';
 
 class PropertyController extends GetxController {
   final RxInt step = 0.obs; // 0..4
@@ -150,6 +151,8 @@ class PropertyController extends GetxController {
   }
 
   Future<void> submitInaccessibleProperty() async {
+    if (isSubmitting.value) return;
+
     try {
       final dynamic reasonRaw = payload['property_inaccessable'];
       final String? reason = reasonRaw is String ? reasonRaw : null;
@@ -177,6 +180,7 @@ class PropertyController extends GetxController {
       }
 
       isSubmitting.value = true;
+      Helpers.showLoading();
       // Get current user
       final Map<String, dynamic> userData = await AuthService().getUserData();
       final dynamic data = userData['data'];
@@ -234,6 +238,7 @@ class PropertyController extends GetxController {
         borderRadius: 8,
       );
     } finally {
+      Helpers.hideLoading();
       isSubmitting.value = false;
     }
   }
@@ -559,6 +564,8 @@ class PropertyController extends GetxController {
   }
 
   Future<void> submit() async {
+    if (isSubmitting.value) return;
+
     if (!_validateCurrent()) {
       ToastService.showError(
         'Please fill all required fields',
@@ -571,6 +578,7 @@ class PropertyController extends GetxController {
     _printAssessmentPayload();
 
     isSubmitting.value = true;
+    Helpers.showLoading();
     try {
       // Merge and prepare all payload data from all steps
       final Map<String, dynamic> finalPayload = _prepareSubmissionPayload();
@@ -619,6 +627,7 @@ class PropertyController extends GetxController {
       Get.log('Property submission error: $e');
       ToastService.showError(e.toString());
     } finally {
+      Helpers.hideLoading();
       isSubmitting.value = false;
     }
   }
