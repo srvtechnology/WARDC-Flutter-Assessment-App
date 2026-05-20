@@ -600,7 +600,16 @@ class PropertyController extends GetxController {
       if (response['success'] == true) {
         final String message =
             response['message']?.toString() ?? 'Property saved successfully';
-        ToastService.showSuccess(message);
+        Get.snackbar(
+          'Success',
+          message,
+          backgroundColor: Colors.green,
+          colorText: Colors.white,
+          snackPosition: SnackPosition.TOP,
+          margin: const EdgeInsets.all(16),
+          borderRadius: 8,
+          duration: const Duration(seconds: 2),
+        );
 
         // Reset local state so next create starts fresh
         _resetFormState();
