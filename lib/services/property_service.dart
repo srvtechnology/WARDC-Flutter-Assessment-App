@@ -17,6 +17,7 @@ class PropertyService {
       contentType: ApiConfig.contentType,
       connectTimeout: ApiConfig.timeout,
       receiveTimeout: ApiConfig.timeout,
+      sendTimeout: ApiConfig.timeout,
     ),
   );
 
@@ -360,6 +361,7 @@ class PropertyService {
       contentType: ApiConfig.contentType,
       connectTimeout: ApiConfig.timeout,
       receiveTimeout: ApiConfig.timeout,
+      sendTimeout: ApiConfig.timeout,
     ),
   );
 

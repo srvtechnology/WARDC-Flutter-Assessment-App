@@ -67,8 +67,8 @@ class ApiConfig {
     return '$baseUrl/$cleanPath';
   }
 
-  /// API timeout duration
-  static const Duration timeout = Duration(seconds: 15);
+  /// API timeout duration (2 minutes)
+  static const Duration timeout = Duration(minutes: 2);
 
   /// Content type for API requests
   static const String contentType = 'application/json';
